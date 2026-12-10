@@ -1,0 +1,14 @@
+{% extends "page_base.html" %}
+{% block title %}Privacy &amp; Terms{% endblock %}
+{% block content %}
+<div class="glass legal"><span class="kick">Legal</span><h1>Privacy &amp; Terms</h1><p>Last updated: November 2026</p>
+<h2>What this is</h2><p>NYSC Tracker is an independent tool built to help corps members keep track of their allowance, clearance, CDS attendance and service progress. It is <strong>not</strong> an official NYSC platform and is not affiliated with or endorsed by the National Youth Service Corps.</p>
+<h2>What we collect</h2><ul><li>Your username, email address and an encrypted (hashed) password.</li><li>The service details you choose to enter: state code, batch, stream, PPA, service dates and CDS group.</li><li>The records you add: allowance payments, clearance dates and CDS attendance.</li></ul>
+<h2>How we use it</h2><p>Only to run the app for you: to log you in, show your dashboard and send password reset emails. We do not sell your data, show ads, or share it with third parties, except the hosting and email services needed to run the site.</p>
+<h2>Who can see your data</h2><p>Your records are private to your account. The app is built so one user cannot view another user's records. The site administrator can access stored data only as needed to maintain the service.</p>
+<h2>Cookies</h2><p>We use only essential cookies to keep you logged in and protect forms from forgery. No advertising or tracking cookies.</p>
+<h2>Your choices</h2><p>You can edit your details and records at any time. To have your account and data deleted, or to ask any question about your data, contact {% if contact_email %}<a href="mailto:{{ contact_email }}">{{ contact_email }}</a>{% else %}the developer (MAXGOODY){% endif %}. We aim to follow the principles of the Nigeria Data Protection Act 2023.</p>
+<h2>Your responsibilities</h2><p>Keep your password safe and enter accurate information. Do not use the app to harm others or attempt to access other people's data. Treat figures in the app as your own personal notes: always confirm official dates, payments and requirements with NYSC.</p>
+<h2>No warranty</h2><p>The service is provided as is, free of charge, and may change or be interrupted. We are not liable for any loss arising from reliance on the information you record in it.</p>
+<h2>Changes</h2><p>We may update this page. Continued use of the app means you accept the current version.</p></div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NYSC Tracker | Serve the nation, track your service year</title>
+<meta name="description" content="Learn about the National Youth Service Corps and track your allowance, clearance and CDS in one place.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/landing.css' %}"><link rel="icon" href="{% static 'img/logo.png' %}"></head><body>
+<div class="herobg" style="--p:url('{% static 'img/gallery-parade.jpg' %}')"></div>
+<nav class="glass"><a class="brand" href="#top"><img class="logo" src="{% static 'img/logo.png' %}" alt="NYSC logo">NYSC<span>Tracker</span></a>
+<button class="burger" aria-label="Menu" onclick="document.getElementById('m').classList.toggle('open')">&#9776;</button>
+<ul id="m" onclick="this.classList.remove('open')"><li><a href="#about">History</a></li><li><a href="#purpose">Purpose</a></li><li><a href="#anthem">Anthem</a></li><li><a href="#uniform">Uniform</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#app">The App</a></li><li><a href="#faq">FAQ</a></li></ul>
+{% if user.is_authenticated %}<a class="btn pri" href="{% url 'dashboard' %}">Dashboard</a>{% else %}<a class="btn pri" href="{% url 'login' %}">Log in</a>{% endif %}</nav>
+
+<div class="wrap" id="top">
+<header class="hero"><div class="rv"><span class="tag glass">&#127475;&#127468; Service and Humility</span>
+<h1>Serve the nation. <em>Own your service year.</em></h1>
+<p>Everything a corps member needs in one place: learn what NYSC stands for, then track your allowance, monthly clearance, CDS attendance and days left until passing out.</p>
+<a class="btn pri" href="{% if user.is_authenticated %}{% url 'dashboard' %}{% else %}{% url 'signup' %}{% endif %}">{% if user.is_authenticated %}Open dashboard{% else %}Get started free{% endif %}</a><a class="btn glass" href="#about">Explore NYSC</a></div>
+<div class="glass mock rv"><h4>SERVICE PROGRESS</h4><div class="big">214 days left</div><div class="bar"><i></i></div>
+<div class="row2"><div>Allowance<b>Received</b></div><div>Next clearance<b>28 Dec</b></div><div>CDS attendance<b>9 / 10</b></div><div>PPA<b>Ikeja, Lagos</b></div></div></div></header>
+<div class="glass stats rv"><div><b>1973</b><span>Year founded</span></div><div><b>36 + FCT</b><span>States covered</span></div><div><b>1 year</b><span>Of national service</span></div><div><b>3</b><span>Things tracked: pay, clearance, CDS</span></div></div>
+
+<section id="about"><span class="kick">History</span><h2>How the Scheme began</h2><p class="lead">Born from the need to heal and unite a nation after the civil war.</p>
+<div class="tl rv"><div><b>1967 &ndash; 1970</b><p>The Nigerian Civil War leaves deep divisions between regions and communities.</p></div>
+<div><b>22 May 1973</b><p>The government of General Yakubu Gowon establishes the National Youth Service Corps by decree to reconcile, rebuild and reintegrate the country through its young graduates.</p></div>
+<div><b>Today</b><p>Graduates under the age of 30 are posted outside their home states, serving for one year in schools, hospitals, public offices, businesses and community projects.</p></div></div></section>
+
+<section id="purpose"><span class="kick">Purpose, Aim &amp; Vision</span><h2>What NYSC stands for</h2>
+<div class="grid g4"><div class="glass card rv"><div class="ic">&#127919;</div><h3>Purpose</h3><p>To develop common ideals among Nigerian youth and encourage them to learn about and live with people beyond their own region.</p></div>
+<div class="glass card rv"><div class="ic">&#129309;</div><h3>Aim</h3><p>To promote national unity, discipline and integration by deploying graduates across the whole federation.</p></div>
+<div class="glass card rv"><div class="ic">&#128302;</div><h3>Vision</h3><p>A united, self-reliant generation of youth who contribute actively to national development.</p></div>
+<div class="glass card rv"><div class="ic">&#127775;</div><h3>Motto</h3><p>&ldquo;Service and Humility&rdquo;: serve with a spirit of selflessness and respect for every community.</p></div></div>
+<p class="lead" style="margin-top:14px;font-size:.8rem">Summarised for orientation. See the official NYSC website for the exact wording.</p></section>
+
+<section id="anthem"><div class="glass anthem rv"><span class="kick">The Anthem</span><h2>A song that calls youth to service</h2>
+<p class="lead" style="margin:auto">The NYSC anthem is sung at Orientation Camp parades, passing-out ceremonies and official events. Its message is simple: answer the call to serve, unite across tribe and tongue, and build the nation together.</p>
+<p class="note">For the official lyrics and recording, visit <a href="https://www.nysc.gov.ng" target="_blank" rel="noopener" style="color:var(--gold)">nysc.gov.ng</a>.</p></div></section>
+
+<section id="leadership"><span class="kick">Leadership</span><h2>The Director-General</h2>
+<div class="glass dg rv"><img src="{% static 'img/dg.jpg' %}" alt="Director-General, National Youth Service Corps">
+<div><h3>Brig. Gen. O. O. Nafiu</h3><b>Director-General, National Youth Service Corps</b>
+<p>The Director-General is the chief executive of the Scheme, leading its policy, administration and operations across all 36 states and the FCT.</p></div></div></section>
+
+<section id="uniform"><span class="kick">Uniform</span><h2>The look of a corps member</h2><p class="lead">Typical kit issued at Orientation Camp. Your camp will confirm exactly what you receive.</p>
+<div class="uni rv"><div class="pic" style="--p:url('{% static 'img/uniform.jpg' %}')"></div>
+<div class="grid g2"><div class="glass card"><div class="ic">&#129509;</div><h3>Khaki set</h3><p>Khaki jacket and trousers for parades, official duties and formal days.</p></div>
+<div class="glass card"><div class="ic">&#128085;</div><h3>White NYSC tee</h3><p>The white NYSC T-shirt worn for camp activities, CDS and community work.</p></div>
+<div class="glass card"><div class="ic">&#129506;</div><h3>Cap</h3><p>The corps cap completes the parade look and identifies you in the community.</p></div>
+<div class="glass card"><div class="ic">&#128095;</div><h3>Socks &amp; boots</h3><p>Green-white striped socks with the camp boots for drills and training.</p></div></div></div></section>
+
+<section id="gallery"><span class="kick">Gallery</span><h2>Life as a corps member</h2><p class="lead">From camp parades to the training grounds.</p>
+<div class="grid g3 rv"><div class="shot" style="--p:url('{% static 'img/gallery-camp.jpg' %}')"><span>Orientation Camp parade</span></div><div class="shot" style="--p:url('{% static 'img/gallery-parade.jpg' %}')"><span>Marching out</span></div><div class="shot" style="--p:url('{% static 'img/gallery-drill.jpg' %}')"><span>Drill practice</span></div><div class="shot" style="--p:url('{% static 'img/gallery-obstacle.jpg' %}')"><span>Obstacle course</span></div><div class="shot" style="--p:url('{% static 'img/gallery-ladder.jpg' %}')"><span>Rope ladder training</span></div><div class="shot" style="--p:url('{% static 'img/gallery-cheer.jpg' %}')"><span>Celebrating together</span></div></div></section>
+
+<section id="app"><span class="kick">The App</span><h2>Your service year, organised</h2><p class="lead">Built by a developer who understands the problem. Private to you, free to use.</p>
+<div class="grid g4"><div class="glass card rv"><div class="ic">&#128176;</div><h3>Allowance log</h3><p>Record each month as expected, received or delayed and see your total.</p></div>
+<div class="glass card rv"><div class="ic">&#9989;</div><h3>Clearance tracker</h3><p>Never miss a monthly clearance date. Overdue ones are flagged.</p></div>
+<div class="glass card rv"><div class="ic">&#128197;</div><h3>CDS attendance</h3><p>Log every session and watch your attendance percentage.</p></div>
+<div class="glass card rv"><div class="ic">&#9203;</div><h3>Service countdown</h3><p>See days left and your progress to passing out at a glance.</p></div></div>
+<div class="grid g3 steps"><div class="glass card rv"><div class="num">1</div><h3>Create an account</h3><p>It takes under a minute.</p></div><div class="glass card rv"><div class="num">2</div><h3>Add your service details</h3><p>State code, PPA, dates and CDS day.</p></div><div class="glass card rv"><div class="num">3</div><h3>Track everything</h3><p>Your dashboard reminds you what is next.</p></div></div></section>
+
+<section id="faq"><span class="kick">FAQ</span><h2>Quick answers</h2>
+<details class="glass"><summary>What is a PPA?</summary><p>Your Place of Primary Assignment: the organisation where you work during your service year.</p></details>
+<details class="glass"><summary>What is CDS?</summary><p>Community Development Service: a weekly group activity where corps members work on community projects.</p></details>
+<details class="glass"><summary>What is monthly clearance?</summary><p>A monthly sign-off confirming you reported for duty, usually needed before your allowance is paid.</p></details>
+<details class="glass"><summary>Is my data private?</summary><p>Yes. Every account only sees its own records. This is an independent tool and is not an official NYSC platform.</p></details></section>
+
+<div class="glass cta rv"><h2>Ready to take control of your service year?</h2><p class="lead" style="margin:0 auto 22px">Join other corps members keeping their allowance, clearance and CDS in one place.</p>
+<a class="btn gold" href="{% if user.is_authenticated %}{% url 'dashboard' %}{% else %}{% url 'signup' %}{% endif %}">{% if user.is_authenticated %}Open dashboard{% else %}Create free account{% endif %}</a></div>
+<footer>&copy; {% now "Y" %} NYSC Tracker &middot; An independent tool, not affiliated with NYSC &middot; Built by MAXGOODY &middot; <a href="{% url 'privacy' %}" style="text-decoration:underline">Privacy &amp; Terms</a></footer></div>
+<script>const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el));</script>
+</body></html>

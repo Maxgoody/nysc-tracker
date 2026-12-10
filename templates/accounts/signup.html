@@ -1,0 +1,14 @@
+{% extends "auth_base.html" %}
+{% load static %}
+{% block photo %}--photo:url('{% static 'img/gallery-ladder.jpg' %}'){% endblock %}
+{% block title %}Create account{% endblock %}
+{% block vtitle %}Start your service year the organised way.{% endblock %}
+{% block vtext %}Free, private and built for corps members. Set up in under a minute.{% endblock %}
+{% block form %}
+<h1>Create account</h1><p class="sub">Join and start tracking today.</p>
+<form method="post">{% csrf_token %}
+{% include "_auth_fields.html" %}
+<button class="btn pri full">Sign up</button></form>
+<p class="alt" style="margin-top:12px;font-size:.8rem">By signing up you agree to our <a href="{% url 'privacy' %}">Privacy &amp; Terms</a>.</p>
+<p class="alt">Already registered? <a href="{% url 'login' %}">Log in</a></p>
+{% endblock %}

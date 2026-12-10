@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="ph"><div><h1>{{ greeting }}, {{ name }} &#128075;</h1><p>{{ profile.state_code|default:"Corps member" }}{% if profile.ppa_name %} &middot; {{ profile.ppa_name }}{% endif %}</p></div>
+<div class="qa"><a class="btn pri sm" href="{% url 'allowance-add' %}">+ Allowance</a><a class="btn glass sm" href="{% url 'clearance-add' %}">+ Clearance</a><a class="btn glass sm" href="{% url 'cds-add' %}">+ CDS</a></div></div>
+{% for level, text in alerts %}<div class="al {{ level }}"><span>{% if level == "danger" %}&#128680;{% elif level == "warning" %}&#9888;&#65039;{% else %}&#128161;{% endif %}</span>{{ text }}</div>{% endfor %}
+{% if setup_missing %}<div class="glass c setup" style="--i:0"><div><h3 style="margin-bottom:6px">Finish setting up</h3><span class="mu">Complete these to unlock your full dashboard:</span><div>{% for label in setup_missing %}<a href="{% url 'profile' %}">+ {{ label }}</a>{% endfor %}</div></div></div>{% endif %}
+
+<div class="dash">
+<div class="glass c s5" style="--i:1"><h3>Service progress</h3>
+{% if profile.days_left is not None %}<div class="ringw"><svg viewBox="0 0 120 120"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12a35c"/><stop offset="1" stop-color="#f6c744"/></linearGradient></defs><circle class="trk" cx="60" cy="60" r="54"/><circle class="val" cx="60" cy="60" r="54" stroke="url(#rg)" data-off="{{ ring }}"/></svg><div class="mid"><b data-count="{{ profile.days_left }}">0</b><span>days left</span></div></div>
+<div class="rng"><span>{{ profile.service_start|date:"d M Y" }}</span><b>{{ pct }}% complete</b><span>{{ profile.service_end|date:"d M Y" }}</span></div>
+{% else %}<div class="empty"><div class="e">&#9203;</div><p>Add your service dates to see your countdown.</p><a class="btn pri sm" href="{% url 'profile' %}">Set dates</a></div>{% endif %}</div>
+
+<div class="s7 sg">
+<div class="glass c st" style="--i:2"><div class="ic2">&#128176;</div><div class="mu">Allowance this month</div>{% if this_month %}<div class="big2">{{ this_month.get_status_display }}</div><div class="mu">&#8358;{{ this_month.amount }}</div>{% else %}<div class="big2">Not logged</div><a class="mu" href="{% url 'allowance-add' %}">Add it &rarr;</a>{% endif %}</div>
+<div class="glass c st" style="--i:3"><div class="ic2">&#127974;</div><div class="mu">Total received</div><div class="big2">&#8358;<span data-count="{{ total_received|floatformat:0 }}">0</span></div><div class="mu">{{ received_count }} payment{{ received_count|pluralize }}</div></div>
+<div class="glass c st" style="--i:4"><div class="ic2">&#9989;</div><div class="mu">Next clearance</div>{% if next_clearance %}<div class="big2">{{ next_clearance.due_date|date:"d M" }}</div><div class="mu">For {{ next_clearance.month|date:"F Y" }}</div>{% else %}<div class="big2">All clear</div><a class="mu" href="{% url 'clearance-add' %}">Add one &rarr;</a>{% endif %}</div>
+<div class="glass c st" style="--i:5"><div class="ic2">&#128197;</div><div class="mu">CDS attendance</div>{% if cds_total %}<div class="big2">{{ cds_attended }} / {{ cds_total }}</div><div class="pb"><i style="width:{{ cds_percent }}%"></i></div>{% else %}<div class="big2">No sessions</div><a class="mu" href="{% url 'cds-add' %}">Log one &rarr;</a>{% endif %}</div>
+</div>
+
+<div class="glass c s8" style="--i:6"><h3>Allowance history</h3>
+{% if chart %}<div class="bars">{% for b in chart %}<div class="cb {{ b.status }}"><small>&#8358;{{ b.amount|floatformat:0 }}</small><i data-h="{{ b.h }}"></i><em>{{ b.label }}</em></div>{% endfor %}</div>
+{% else %}<div class="empty"><div class="e">&#128200;</div><p>Your allowance chart appears here once you log payments.</p><a class="btn pri sm" href="{% url 'allowance-add' %}">Log allowance</a></div>{% endif %}</div>
+
+<div class="glass c s4" style="--i:7"><h3>My posting</h3><div class="kv">
+<div><small>PPA</small><b>{{ profile.ppa_name|default:"Not set" }}</b></div><div><small>Address</small><b>{{ profile.ppa_address|default:"Not set" }}</b></div>
+<div><small>CDS group</small><b>{{ profile.cds_group|default:"Not set" }}{% if profile.cds_day is not None %} &middot; {{ profile.get_cds_day_display }}s{% endif %}</b></div>
+<div><small>Batch / Stream</small><b>{{ profile.batch|default:"-" }} {{ profile.stream }}</b></div></div><p style="margin-top:14px"><a class="ib" href="{% url 'profile' %}">Edit details</a></p></div>
+
+<div class="glass c s6" style="--i:8"><h3>Upcoming clearances</h3>
+{% for c in upcoming %}<div class="li"><div class="dt"><b>{{ c.due_date|date:"d" }}</b><small>{{ c.due_date|date:"M" }}</small></div><div><b>{{ c.month|date:"F Y" }}</b><small>{% if c.is_overdue %}Overdue{% else %}Due soon{% endif %}</small></div><a class="ib" href="{% url 'clearance-edit' c.pk %}">Update</a></div>
+{% empty %}<div class="empty"><div class="e">&#127881;</div><p>No pending clearances.</p></div>{% endfor %}</div>
+
+<div class="glass c s6" style="--i:9"><h3>Recent CDS</h3>
+{% for s in recent_cds %}<div class="li"><div class="dt"><b>{{ s.date|date:"d" }}</b><small>{{ s.date|date:"M" }}</small></div><div><b>{{ s.date|date:"l" }}</b><small>{{ s.note|default:"CDS session" }}</small></div>{% if s.attended %}<span class="badge b-attended">Attended</span>{% else %}<span class="badge b-missed">Missed</span>{% endif %}</div>
+{% empty %}<div class="empty"><div class="e">&#128221;</div><p>No sessions logged yet.</p><a class="btn pri sm" href="{% url 'cds-add' %}">Log a session</a></div>{% endfor %}</div>
+</div>
+{% endblock %}

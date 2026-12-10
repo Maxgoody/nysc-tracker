@@ -1,0 +1,14 @@
+{% extends "auth_base.html" %}
+{% load static %}
+{% block photo %}--photo:url('{% static 'img/uniform.jpg' %}'){% endblock %}
+{% block title %}Log in{% endblock %}
+{% block vtitle %}Welcome back, Corper.{% endblock %}
+{% block vtext %}Pick up where you left off: your allowance, clearance and CDS are waiting.{% endblock %}
+{% block form %}
+<h1>Log in</h1><p class="sub">Good to see you again.</p>
+<form method="post">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+{% include "_auth_fields.html" %}
+<p class="alt" style="margin:-4px 0 10px;text-align:right"><a href="{% url 'password_reset' %}" style="font-weight:600">Forgot password?</a></p>
+<button class="btn pri full">Log in</button></form>
+<p class="alt">New here? <a href="{% url 'signup' %}">Create an account</a></p>
+{% endblock %}

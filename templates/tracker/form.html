@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ label }}{% endblock %}
+{% block content %}
+<div class="ph"><div><h1>{% if object %}Edit{% else %}Add{% endif %} {{ label|lower }}</h1><p>{{ blurb }}</p></div></div>
+<div class="glass formcard fc"><form method="post">{% csrf_token %}<div class="fgrid">{% include "_auth_fields.html" %}</div>
+<div class="fact"><button class="btn pri">Save</button><a class="btn glass" href="{% url slug|add:'-list' %}">Cancel</a></div></form></div>
+{% endblock %}

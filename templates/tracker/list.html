@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ label }}{% endblock %}
+{% block content %}
+<div class="ph"><div><h1>{{ icon }} {{ label }}</h1><p>{{ blurb }}</p></div><a class="btn pri sm" href="{% url slug|add:'-add' %}">+ Add {{ label|lower }}</a></div>
+<div class="glass c tblc"><div class="wrapx"><table class="tbl"><thead><tr>{% for c in columns %}<th>{{ c }}</th>{% endfor %}<th></th></tr></thead><tbody>
+{% for obj in object_list %}<tr>{% for cell in obj.cells %}<td>{% if forloop.counter0 == status_col %}<span class="badge b-{{ cell|lower }}">{{ cell }}</span>{% else %}{{ cell }}{% endif %}</td>{% endfor %}
+<td class="act"><a class="ib" href="{% url slug|add:'-edit' obj.pk %}">Edit</a> <a class="ib del" href="{% url slug|add:'-delete' obj.pk %}">Delete</a></td></tr>
+{% empty %}<tr><td colspan="{{ columns|length|add:1 }}"><div class="empty"><div class="e">{{ icon }}</div><p>Nothing here yet.</p><a class="btn pri sm" href="{% url slug|add:'-add' %}">Add your first</a></div></td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

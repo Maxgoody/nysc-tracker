@@ -1,0 +1,19 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Dashboard{% endblock %} | NYSC Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="icon" href="{% static 'img/logo.png' %}">
+<link rel="stylesheet" href="{% static 'css/landing.css' %}"><link rel="stylesheet" href="{% static 'css/auth.css' %}"><link rel="stylesheet" href="{% static 'css/app.css' %}"></head><body>
+{% with n=request.resolver_match.url_name|default:'' %}
+<div class="app"><aside class="side"><a class="brand" href="{% url 'landing' %}"><img src="{% static 'img/logo.png' %}" alt="">NYSC<span>Tracker</span></a>
+<div class="nl"><a href="{% url 'dashboard' %}" class="{% if n == 'dashboard' %}on{% endif %}"><i>&#127968;</i>Dashboard</a><a href="{% url 'allowance-list' %}" class="{% if 'allowance' in n %}on{% endif %}"><i>&#128176;</i>Allowance</a><a href="{% url 'clearance-list' %}" class="{% if 'clearance' in n %}on{% endif %}"><i>&#9989;</i>Clearance</a><a href="{% url 'cds-list' %}" class="{% if 'cds' in n %}on{% endif %}"><i>&#128197;</i>CDS</a><a href="{% url 'profile' %}" class="{% if n == 'profile' %}on{% endif %}"><i>&#128100;</i>Profile</a></div>
+<div class="glass me"><div class="av">{{ user.username|first|upper }}</div><div><b>{{ user.username }}</b><small>{{ user.corpsprofile.state_code|default:"Corps member" }}</small></div>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button title="Log out">&#10162;</button></form></div></aside>
+<div>
+<div class="top glass"><a class="brand" href="{% url 'landing' %}"><img src="{% static 'img/logo.png' %}" alt="">NYSC<span>Tracker</span></a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button title="Log out">&#10162;</button></form></div>
+<main class="main">{% if messages %}<div class="toasts">{% for m in messages %}<div class="toast glass {{ m.tags }}">{{ m }}</div>{% endfor %}</div>{% endif %}
+{% block content %}{% endblock %}</main></div>
+<div class="tabs glass"><a href="{% url 'dashboard' %}" class="{% if n == 'dashboard' %}on{% endif %}"><i>&#127968;</i>Dashboard</a><a href="{% url 'allowance-list' %}" class="{% if 'allowance' in n %}on{% endif %}"><i>&#128176;</i>Allowance</a><a href="{% url 'clearance-list' %}" class="{% if 'clearance' in n %}on{% endif %}"><i>&#9989;</i>Clearance</a><a href="{% url 'cds-list' %}" class="{% if 'cds' in n %}on{% endif %}"><i>&#128197;</i>CDS</a><a href="{% url 'profile' %}" class="{% if n == 'profile' %}on{% endif %}"><i>&#128100;</i>Profile</a></div></div>{% endwith %}
+<script>document.querySelectorAll('[data-count]').forEach(el=>{const n=+el.dataset.count,t=performance.now(),f=now=>{const p=Math.min((now-t)/1200,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString();p<1&&requestAnimationFrame(f)};requestAnimationFrame(f)});
+setTimeout(()=>{document.querySelectorAll('.val').forEach(e=>e.style.strokeDashoffset=e.dataset.off);document.querySelectorAll('.cb i').forEach(e=>e.style.height=e.dataset.h+'%')},60);</script>
+</body></html>

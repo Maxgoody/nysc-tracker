@@ -1,0 +1,6 @@
+{% if form.non_field_errors %}<div class="alert-g">{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>{% endif %}
+{% for field in form %}<div class="f" style="--i:{{ forloop.counter0 }}">
+<label for="{{ field.id_for_label }}">{{ field.label }}</label>
+<div class="{% if field.field.widget.input_type == 'password' %}pw{% endif %}">{{ field }}</div>
+{% if field.help_text %}<div class="help">{{ field.help_text|safe }}</div>{% endif %}
+{% for e in field.errors %}<div class="err">{{ e }}</div>{% endfor %}</div>{% endfor %}

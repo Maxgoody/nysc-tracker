@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<div class="ph"><div><h1>&#128100; Your service details</h1><p>These power your dashboard countdown, alerts and posting card.</p></div></div>
+<div class="glass formcard fc"><form method="post">{% csrf_token %}<div class="fgrid">{% include "_auth_fields.html" %}</div>
+<div class="fact"><button class="btn pri">Save changes</button><a class="btn glass" href="{% url 'dashboard' %}">Cancel</a></div></form></div>
+{% endblock %}

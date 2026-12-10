@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Delete{% endblock %}
+{% block content %}
+<div class="glass formcard del-c"><div class="e">&#128465;&#65039;</div><h1 style="font-size:1.5rem;margin:8px 0">Delete this {{ label|lower }} record?</h1><p class="sub">{{ object }}. This can't be undone.</p>
+<form method="post" class="fact" style="justify-content:center">{% csrf_token %}<button class="btn danger">Yes, delete</button><a class="btn glass" href="{% url slug|add:'-list' %}">Cancel</a></form></div>
+{% endblock %}

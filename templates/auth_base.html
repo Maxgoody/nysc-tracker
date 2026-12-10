@@ -1,0 +1,14 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}{% endblock %} | NYSC Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/landing.css' %}"><link rel="stylesheet" href="{% static 'css/auth.css' %}"><link rel="icon" href="{% static 'img/logo.png' %}"></head><body>
+<main class="auth">
+{# To use a photo here: add style="--photo:url('...')" to the aside, using the static tag for the image path #}
+<aside class="visual" style="{% block photo %}{% endblock %}"><a class="brand" href="{% url 'landing' %}"><img src="{% static 'img/logo.png' %}" alt="">NYSC<span>Tracker</span></a>
+<span class="chip glass c1">&#128176; Allowance received</span><span class="chip glass c2">&#9989; Clearance done</span><span class="chip glass c3">&#128197; CDS 9 / 10</span><span class="chip glass c4">&#9203; 214 days left</span>
+<div class="vcopy"><h2>{% block vtitle %}{% endblock %}</h2><p>{% block vtext %}{% endblock %}</p></div></aside>
+<section class="panel"><div class="glass formcard"><a class="back" href="{% url 'landing' %}">&larr; Back to home</a>{% block form %}{% endblock %}</div></section>
+</main>
+<script>document.querySelectorAll('.pw').forEach(w=>{const i=w.querySelector('input'),b=document.createElement('button');b.type='button';b.className='eye';b.setAttribute('aria-label','Show password');b.textContent='\u{1F441}';b.onclick=()=>{i.type=i.type==='password'?'text':'password'};w.appendChild(b)});</script>
+</body></html>
